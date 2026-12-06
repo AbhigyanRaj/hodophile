@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hodophile · The art of going together</title>
+<meta name="description" content="Business travel, MICE and curated journeys from New Delhi.">
+<meta name="theme-color" content="#1F3A34">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3A34'/%3E%3Ctext x='50%25' y='50%25' dy='.36em' text-anchor='middle' font-family='Figtree,Arial' font-weight='700' font-size='42' fill='%23F5F0E8'%3Eh%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<style>
+  /* direction B: editorial · sand + terracotta palette */
+  :root { --brass: #B4532A; --brass-2: #E0875E; --forest: #2B211C; --forest-2: #211915; --forest-3: #3D302A; --ivory-2: #F6F1EA; }
+  .btn--brass:hover { color: var(--ink); }
+  .bhero { padding: 140px 0 0; }
+  .bhero__grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 80px); align-items: end; }
+  .bhero h1 { font-size: clamp(3.4rem, 8.6vw, 9rem); font-weight: 300; line-height: .9; letter-spacing: -.035em; }
+  .bhero h1 em { color: var(--brass); }
+  .def { margin-top: 40px; display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; max-width: 460px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .def b { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; font-style: italic; }
+  .def span { color: var(--ink-3); font-size: .9rem; align-self: center; }
+  .def p { grid-column: 1 / -1; font-size: .98rem; }
+  .bhero__img { aspect-ratio: 4 / 5; border-radius: 2px; }
+  .bhero__img .cap { position: absolute; left: 20px; bottom: 18px; color: #fff; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; z-index: 2; }
+  .sentence { margin-top: clamp(56px, 7vw, 96px); padding: 28px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.6rem); line-height: 1.5; font-weight: 300; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25em .4em; }
+  .sentence select, .sentence input { font-family: var(--font-display); font-size: inherit; font-style: italic; color: var(--brass); background: transparent; border: 0; border-bottom: 1px dashed var(--brass); outline: none; padding: 0 .1em; appearance: none; -webkit-appearance: none; cursor: pointer; border-radius: 0; }
+  .sentence input { width: 7.5em; }
+  .sentence input::placeholder { color: var(--brass); opacity: .55; }
+  .sentence .go { margin-left: auto; font-family: var(--font-sans); font-size: .9375rem; line-height: 1; }
+  .index { border-top: 1px solid var(--line); }
+  .index a { display: grid; grid-template-columns: 80px 1fr auto; gap: 24px; align-items: center; padding: clamp(22px, 3vw, 40px) 0; border-bottom: 1px solid var(--line); position: relative; }
+  .index a .t { font-family: var(--font-display); font-size: clamp(2.2rem, 5.6vw, 5.6rem); font-weight: 300; line-height: 1; letter-spacing: -.03em; transition: transform .8s var(--ease-out), color .4s; }
+  .index a .d { color: var(--ink-3); font-size: .95rem; max-width: 30ch; text-align: right; transition: color .4s; }
+  .index a:hover .t { transform: translateX(24px); }
+  .index a:hover .t em, .index a:hover .num { color: var(--brass); }
+  .index a .t em { transition: color .4s; }
+  .index a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease-out); }
+  .index a:hover::after { transform: scaleX(1); }
+  .feature { display: grid; grid-template-columns: 1.35fr 1fr; min-height: min(88vh, 880px); background: var(--forest); color: #fff; }
+  .feature__img { position: relative; overflow: hidden; }
+  .feature__img img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; }
+  .feature__txt { padding: clamp(40px, 6vw, 96px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+  .feature__txt blockquote { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(2rem, 3.2vw, 3.3rem); line-height: 1.08; letter-spacing: -.02em; }
+  .feature__txt blockquote em { color: var(--brass-2); }
+  .feature__meta { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; border-top: 1px solid rgba(255,255,255,.16); padding-top: 22px; }
+  .feature__meta span { display: block; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+  .feature__meta b { display: block; margin-top: 6px; font-weight: 500; font-size: .95rem; }
+  @media (max-width: 960px) { .feature { grid-template-columns: 1fr; } .feature__img { aspect-ratio: 4/3.2; } }
+  .story-cols { columns: 2; column-gap: clamp(32px, 5vw, 72px); }
+  .story-cols p { margin-bottom: 1.2em; break-inside: avoid; }
+  .story-cols p:first-child::first-letter { font-family: var(--font-display); float: left; font-size: 5.2em; line-height: .8; padding: .06em .12em 0 0; color: var(--brass); }
+  .mag { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--gutter); row-gap: clamp(48px, 6vw, 96px); }
+  .mag .card__media { border-radius: 2px; }
+  .mag .m1 { grid-column: 1 / span 7; } .mag .m1 .card__media { aspect-ratio: 4/3.4; }
+  .mag .m2 { grid-column: 9 / span 4; margin-top: clamp(40px, 9vw, 140px); }
+  .mag .m3 { grid-column: 2 / span 4; }
+  .mag .m4 { grid-column: 7 / span 6; margin-top: clamp(40px, 6vw, 96px); } .mag .m4 .card__media { aspect-ratio: 4/3.2; }
+  .mag .m5 { grid-column: 1 / span 4; } .mag .m6 { grid-column: 5 / span 4; margin-top: clamp(32px, 5vw, 80px); } .mag .m7 { grid-column: 9 / span 4; }
+  .mag .card__title { font-family: var(--font-display); font-weight: 400; font-size: 1.7rem; }
+  .bstats { display: flex; flex-wrap: wrap; gap: 16px clamp(24px, 4vw, 64px); font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 300; line-height: 1.3; }
+  .bstats b { font-weight: 400; color: var(--brass); }
+  @media (max-width: 960px) {
+    .bhero__grid { grid-template-columns: 1fr; } .bhero { padding-top: 110px; }
+    .index a { grid-template-columns: 44px 1fr; } .index a .d { display: none; }
+    .story-cols { columns: 1; }
+    .mag > * { grid-column: 1 / -1 !important; margin-top: 0 !important; }
+  }
+</style>
+<header class="nav nav--light">
+  <div class="wrap nav__in">
+    <nav class="nav__links nav__left" aria-label="Main"><a href="/mice/">MICE &amp; Events</a><a href="/b/#services">Business Travel</a><a href="/tours/japan/">Journeys</a><a href="/visa/">Visas</a></nav>
+    <a href="/b/" class="wordmark " aria-label="hodophile home">hodophile<span class="dot"></span></a>
+    <div class="nav__right">
+      <a class="nav__phone" href="tel:+918448320067">+91 84483 20067</a>
+      <a class="btn btn--brass btn--sm" href="/mice/#enquire" data-magnetic>Plan an event</a>
+      <button class="nav__burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mmenu" aria-hidden="true">
+  <a class="big" href="/b/">Home</a>
+  <a class="big" href="/mice/">MICE &amp; Events</a>
+  <a class="big" href="/b/#services">Business Travel</a>
+  <a class="big" href="/tours/japan/">Journeys</a>
+  <a class="big" href="/visa/">Visas</a>
+  <div class="meta"><a href="tel:+918448320067">+91 84483 20067</a><a href="mailto:info@hodophiletravels.com">info@hodophiletravels.com</a><span>Bhikaji Cama Place, New Delhi</span></div>
+</div>
+
+<main>
+  <section class="bhero">
+    <div class="wrap">
+      <div class="bhero__grid">
+        <div>
+          <span class="eyebrow" data-reveal>Business travel &middot; MICE &middot; Journeys &middot; New Delhi</span>
+          <h1 style="margin-top:28px" data-split>The art of <em>going</em> together.</h1>
+          <div class="def" data-reveal data-delay=".5">
+            <b>hodophile</b><span>/ˈhɒd.ə.faɪl/ &middot; noun</span>
+            <p>One who loves to travel. Also: the people who plan your company&rsquo;s flights, offsites, conferences and visas, and care about every one of them.</p>
+          </div>
+        </div>
+        <div class="bhero__img media" data-reveal-img><img src="/assets/img/hero-kyoto.jpg" alt="Temple garden in Kyoto at sunrise" data-parallax="8" style="height:110%"><span class="cap">Kyoto, Japan</span></div>
+      </div>
+
+      <form class="sentence" data-ebar data-reveal>
+        <span>We&rsquo;re planning</span>
+        <select aria-label="What"><option>a conference</option><option>an offsite</option><option>an incentive trip</option><option>business travel</option><option>a group tour</option></select>
+        <span>for</span>
+        <select aria-label="Group size"><option>40 people</option><option>10 people</option><option>100 people</option><option>300 people</option></select>
+        <span>in</span>
+        <input aria-label="Destination" placeholder="somewhere">
+        <button class="btn btn--forest go" data-magnetic>Start planning <svg class="arr" width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- INDEX of services with cursor image -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow" data-reveal>Index</span><h2 data-split>What we do, <em>in four lines.</em></h2></div><p class="muted" data-reveal style="max-width:32ch">Hover a line to see where it can take you.</p></div>
+      <nav class="index" data-stagger>
+        <a href="/mice/" data-hover-img="mice"><span class="num">01</span><span class="t">MICE &amp; <em>Events</em></span><span class="d">Conferences, incentives, gala nights and offsites, end to end.</span></a>
+        <a href="#enquire" data-hover-img="biz"><span class="num">02</span><span class="t">Business <em>Travel</em></span><span class="d">Flights, hotels and transfers on one desk, 24/7.</span></a>
+        <a href="/visa/" data-hover-img="visa"><span class="num">03</span><span class="t">Visa <em>Services</em></span><span class="d">USA, UK, Schengen, Japan and 50+ more, handled with care.</span></a>
+        <a href="/tours/japan/" data-hover-img="tours"><span class="num">04</span><span class="t">Curated <em>Journeys</em></span><span class="d">Group, cultural and tailor-made trips across Asia and beyond.</span></a>
+      </nav>
+    </div>
+    <div class="hover-img" aria-hidden="true">
+      <img data-key="mice" src="/assets/img/mice-gala.jpg" alt=""><img data-key="biz" src="/assets/img/corporate-lounge.jpg" alt=""><img data-key="visa" src="/assets/img/visa-desk.jpg" alt=""><img data-key="tours" src="/assets/img/tours-bhutan.jpg" alt="">
+    </div>
+  </section>
+
+  <!-- FEATURE spread -->
+  <section class="feature">
+    <div class="feature__img"><img src="/assets/img/hero-desert.jpg" alt="Dinner table set on desert dunes near Dubai" data-parallax="10"></div>
+    <div class="feature__txt">
+      <span class="eyebrow" style="color:rgba(255,255,255,.6)" data-reveal>Field notes &middot; Dubai</span>
+      <blockquote data-split>A long table in the desert, and a team that <em>earned it.</em></blockquote>
+      <div>
+        <p style="color:rgba(255,255,255,.72);max-width:38ch" data-reveal>Annual incentive for a sales team: three nights in Dubai, an evening gala on the dunes and not a single logistics email for the people being celebrated.</p>
+        <div class="feature__meta" style="margin-top:32px" data-stagger>
+          <div><span>Format</span><b>Incentive trip</b></div>
+          <div><span>Highlight</span><b>Desert gala dinner</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section" id="about">
+    <div class="wrap grid-2">
+      <div>
+        <span class="eyebrow" data-reveal>Our story</span>
+        <h2 style="margin-top:18px" data-split>Three friends, <em>one</em> obsession.</h2>
+        <div class="bstats" style="margin-top:48px" data-stagger>
+          <span><b data-count="5000" data-suffix="+">5,000+</b> travellers</span>
+          <span><b data-count="30" data-suffix="+">30+</b> companies</span>
+          <span><b data-count="150" data-suffix="+">150+</b> destinations</span>
+        </div>
+      </div>
+      <div class="story-cols" data-reveal>
+        <p>It began with three friends who never missed a chance to meet: birthdays, after-office catch-ups two or three times a week, and of course every weekend. In all those conversations, one passion kept surfacing. Travel.</p>
+        <p>Casual chats turned into serious planning. With endless discussions and plenty of weighing of risks, the idea slowly took shape, until one day it moved from paper to reality.</p>
+        <p>Hodophile Travels still carries that spirit of togetherness and discovery into every booking, whether it is a single flight or a thousand-guest conference.</p>
+        <a class="link" href="#enquire">Plan something with us <svg class="arr" width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAGAZINE journeys -->
+  <section class="section bg-sand">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow" data-reveal>Journeys</span><h2 data-split>Seven places, <em>quietly</em> extraordinary.</h2></div><a class="link" href="/tours/japan/" data-reveal>Read a journey <svg class="arr" width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></a></div>
+      <div class="mag">
+        <a class="card m1" href="/tours/japan/"><div class="card__media media" data-reveal-img><img src="/assets/img/dest-japan.jpg" alt="Kyoto canal in cherry blossom"></div><div class="card__body" data-reveal><span class="card__title">Japan in cherry blossom</span><span class="card__meta">Tokyo &middot; Kyoto &middot; Osaka</span></div></a>
+        <a class="card m2" href="#enquire"><div class="card__media media" data-reveal-img><img src="/assets/img/dest-maldives.jpg" alt="Overwater villa deck"></div><div class="card__body" data-reveal><span class="card__title">Maldives, overwater</span><span class="card__meta">Private resort islands</span></div></a>
+        <a class="card m3" href="#enquire"><div class="card__media media" data-reveal-img><img src="/assets/img/tours-bhutan.jpg" alt="Tiger's Nest, Bhutan"></div><div class="card__body" data-reveal><span class="card__title">Bhutan</span><span class="card__meta">Thimphu &middot; Paro &middot; Punakha</span></div></a>
+        <a class="card m4" href="#enquire"><div class="card__media media" data-reveal-img><img src="/assets/img/dest-vietnam.jpg" alt="Ha Long Bay"></div><div class="card__body" data-reveal><span class="card__title">Vietnam heritage</span><span class="card__meta">Hanoi &middot; Ha Long Bay &middot; Ho Chi Minh City</span></div></a>
+        <a class="card m5" href="#enquire"><div class="card__media media" data-reveal-img><img src="/assets/img/dest-bali.jpg" alt="Ubud rice terraces"></div><div class="card__body" data-reveal><span class="card__title">Bali, culture &amp; nature</span><span class="card__meta">Ubud &middot; Seminyak</span></div></a>
+        <a class="card m6" href="#enquire"><div class="card__media media" data-reveal-img><img src="/assets/img/dest-srilanka.jpg" alt="Nine Arch Bridge, Ella"></div><div class="card__body" data-reveal><span class="card__title">Sri Lanka</span><span class="card__meta">Kandy &middot; Ella &middot; Galle</span></div></a>
+        <a class="card m7" href="#enquire"><div class="card__media media" data-reveal-img><img src="/assets/img/dest-nepal.jpg" alt="Everest trail"></div><div class="card__body" data-reveal><span class="card__title">Everest Base Camp</span><span class="card__meta">Kathmandu &middot; Lukla</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS light -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow" data-reveal>How we work</span><h2 data-split>Four steps, <em>no surprises.</em></h2></div></div>
+      <div class="steps steps--light" data-stagger>
+        <div class="step"><span class="num">i.</span><h4>Listen</h4><p>We learn about your people, budget and what success looks like.</p></div>
+        <div class="step"><span class="num">ii.</span><h4>Design</h4><p>A clear proposal with routes, stays, venues and costs.</p></div>
+        <div class="step"><span class="num">iii.</span><h4>Handle</h4><p>Bookings, visas and on-ground teams, all from one desk.</p></div>
+        <div class="step"><span class="num">iv.</span><h4>Stay close</h4><p>Round-the-clock support before, during and after.</p></div>
+      </div>
+      <div class="trust" style="margin-top:clamp(64px,8vw,120px)" data-stagger>
+        <span class="trust__label">Accredited and trusted</span>
+        <span class="trust__logo">IATA</span><span class="trust__logo">TAAI</span><span class="trust__logo">ADTOI</span><span class="trust__logo">IATO</span><span class="trust__logo">IATTE</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-sand"><section class="section" id="enquire">
+  <div class="wrap grid-2">
+    <div>
+      <span class="eyebrow" data-reveal>Plan with us</span>
+      <h2 class="h1" style="margin:20px 0 28px" data-split>Write us the <em>first line</em> of your next trip.</h2>
+      <p data-reveal style="max-width:40ch">Share a few details and a travel specialist will get back to you within 24 hours. Prefer to talk? We are a call or a message away.</p>
+      <div data-reveal style="margin-top:48px;display:grid;gap:18px;max-width:420px">
+        <hr class="divider">
+        <a href="tel:+918448320067" style="display:flex;justify-content:space-between"><span class="muted small">Call</span><span>+91 84483 20067</span></a><hr class="divider">
+        <a href="https://wa.me/918448320067" style="display:flex;justify-content:space-between"><span class="muted small">WhatsApp</span><span>Message us <svg class="arr" width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></span></a><hr class="divider">
+        <a href="mailto:info@hodophiletravels.com" style="display:flex;justify-content:space-between"><span class="muted small">Email</span><span>info@hodophiletravels.com</span></a><hr class="divider">
+        <div style="display:flex;justify-content:space-between;gap:24px"><span class="muted small">Visit</span><span style="text-align:right">329, Ansal Chambers 2<br>Bhikaji Cama Place, New Delhi</span></div>
+      </div>
+    </div>
+    <div data-form-wrap data-reveal>
+      <form class="form" data-form>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" required placeholder="Full name"></div>
+        <div class="field"><label for="f-co">Company</label><input id="f-co" placeholder="Organisation"></div>
+        <div class="field"><label for="f-mail">Work email</label><input id="f-mail" type="email" required placeholder="you@company.com"></div>
+        <div class="field"><label for="f-ph">Phone</label><input id="f-ph" type="tel" required placeholder="+91"></div>
+        <div class="field"><label for="f-svc">I need help with</label><select id="f-svc"><option>MICE &amp; Events</option><option>Business Travel</option><option>Group Tour</option><option>Visa Assistance</option></select></div>
+        <div class="field"><label for="f-size">Group size</label><select id="f-size"><option>Just me</option><option>2 to 10</option><option>10 to 50</option><option>50 to 200</option><option>200+</option></select></div>
+        <div class="field field--full"><label for="f-msg">Tell us more</label><textarea id="f-msg" placeholder="Destination, dates, anything we should know"></textarea></div>
+        <div class="field--full" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+          <span class="small muted">We reply within 24 hours, every day.</span>
+          <button class="btn btn--forest" data-magnetic>Send enquiry <svg class="arr" width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        </div>
+      </form>
+      <div class="form-done">
+        <span class="num">Thank you</span>
+        <h3 class="h2" style="margin:16px 0">Your enquiry is with us.</h3>
+        <p>A specialist will be in touch within 24 hours. For anything urgent, call +91 84483 20067.</p>
+      </div>
+    </div>
+  </div>
+</section></div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a href="/b/" class="wordmark " aria-label="hodophile home">hodophile<span class="dot"></span></a>
+        <p style="margin-top:20px;max-width:34ch">Business travel, MICE and journeys for teams across India. Planned with care in New Delhi since day one.</p>
+        <form class="footer__news" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed'"><input type="email" placeholder="Travel notes, once a month" aria-label="Email"><button>Subscribe</button></form>
+      </div>
+      <div><h5>Services</h5><ul><li><a href="/mice/">MICE &amp; Events</a></li><li><a href="/b/#services">Business Travel</a></li><li><a href="/tours/japan/">Journeys</a></li><li><a href="/visa/">Visa Assistance</a></li><li><a href="/b/#services">Flights &amp; Hotels</a></li></ul></div>
+      <div><h5>Visas</h5><ul><li><a href="/visa/">United States</a></li><li><a href="/visa/">United Kingdom</a></li><li><a href="/visa/">Schengen</a></li><li><a href="/visa/">Japan</a></li><li><a href="/visa/">Australia</a></li></ul></div>
+      <div><h5>Visit us</h5><p>329, 3rd floor, Ansal Chambers 2<br>Bhikaji Cama Place<br>New Delhi 110066</p><p style="margin-top:16px"><a href="tel:+918448320067">+91 84483 20067</a><br><a href="mailto:info@hodophiletravels.com">info@hodophiletravels.com</a><br>Mon to Sun, 10am to 7pm</p></div>
+    </div>
+    <div class="footer__giant" aria-hidden="true">hodophile</div>
+    <div class="footer__base"><span>&copy; <span data-year>2026</span> Hodophile Travels Pvt. Ltd. &middot; IATA &middot; TAAI &middot; ADTOI &middot; IATO</span><span><a href="#">Privacy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a> &nbsp;&middot;&nbsp; <a href="#">Cookies</a></span></div>
+  </div>
+</footer>
+<div class="ribbon"><span>Preview</span><a href="/">All</a><a href="/a/" class="">A</a><a href="/b/" class="is-on">B</a><a href="/c/" class="">C</a></div>
+<a class="wa-float" href="https://wa.me/918448320067"><span class="pulse"></span>Chat with us</a>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/ambient.js"></script>
+</body>
+</html>

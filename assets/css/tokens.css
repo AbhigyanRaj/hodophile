@@ -1,0 +1,57 @@
+/* hodophile · design tokens
+   One source of truth for every page, all three home directions and the pitch PDF. */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Figtree:wght@400;500;600;700&display=swap');
+
+:root {
+  /* colour */
+  --ivory: #FFFFFF;          /* page: pure white, Airbnb / Cheval Blanc freshness */
+  --ivory-2: #F5F4F1;      /* sunken sections, cards on ivory */
+  --paper: #FFFFFF;        /* raised cards */
+  --ink: #111315;
+  --ink-2: #4A4F55;        /* body copy */
+  --ink-3: #858A90;        /* captions, meta */
+  --line: rgba(17, 19, 21, .10);
+  --line-strong: rgba(17, 19, 21, .2);
+  --forest: #111315;          /* primary dark: crisp near-black */
+  --forest-2: #0C0E10;     /* footer, deep bands */
+  --forest-3: #2A2D31;     /* hover on forest */
+  --brass: #E8573A;           /* accent: sunset coral */
+  --brass-2: #FF7A5C;      /* brass on dark */
+  --on-dark: #FFFFFF;
+  --on-dark-2: rgba(255, 255, 255, .7);
+  --on-dark-line: rgba(255, 255, 255, .16);
+
+  /* type */
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-sans: 'Figtree', system-ui, -apple-system, sans-serif;
+
+  --fs-hero: clamp(3.1rem, 7.4vw, 7.6rem);
+  --fs-h1: clamp(2.6rem, 5.2vw, 5.2rem);
+  --fs-h2: clamp(2.1rem, 3.8vw, 3.75rem);
+  --fs-h3: clamp(1.6rem, 2.2vw, 2.15rem);
+  --fs-lead: clamp(1.45rem, 2.3vw, 2.25rem);
+  --fs-body: 1.0625rem;
+  --fs-small: .9375rem;
+  --fs-eyebrow: .75rem;
+
+  /* space */
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 1440px;
+  --section: clamp(96px, 13vw, 200px);
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px;
+
+  /* shape */
+  --r-sm: 6px;
+  --r-md: 14px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+  --shadow-soft: 0 1px 2px rgba(22,26,29,.04), 0 12px 40px -12px rgba(22,26,29,.18);
+  --shadow-float: 0 30px 80px -30px rgba(22,26,29,.45);
+
+  /* motion */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: .25s;
+  --t-med: .6s;
+  --t-slow: 1.2s;
+}

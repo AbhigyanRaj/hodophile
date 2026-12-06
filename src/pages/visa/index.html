@@ -1,0 +1,80 @@
+<!--HEAD title="hodophile · Visa assistance" desc="Tourist, business and group visa assistance for the USA, UK, Schengen, Japan and more."-->
+<body>
+<style>
+  .vgrid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .vcard { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(24px, 3vw, 40px); display: grid; gap: 10px; position: relative; overflow: hidden; transition: color .5s var(--ease-out); isolation: isolate; min-height: 220px; align-content: space-between; }
+  .vcard::before { content: ""; position: absolute; inset: 0; background: var(--ink); z-index: -1; transform: translateY(101%); transition: transform .7s var(--ease-out); }
+  .vcard:hover { color: #fff; } .vcard:hover::before { transform: none; } .vcard:hover p, .vcard:hover .muted { color: rgba(255,255,255,.7); }
+  .vcard h3 { font-size: clamp(1.8rem, 2.6vw, 2.5rem); }
+  .vcard .top { display: flex; justify-content: space-between; align-items: start; }
+  .vcard .tag { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+  .vcard .arr { opacity: 0; transform: translateX(-8px); transition: all .5s var(--ease-out); }
+  .vcard:hover .arr { opacity: 1; transform: none; }
+  .note { border-left: 2px solid var(--brass); padding: 4px 0 4px 20px; font-size: .9rem; color: var(--ink-3); max-width: 70ch; }
+  @media (max-width: 960px) { .vgrid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .vgrid { grid-template-columns: 1fr; } }
+</style>
+<!--NAV home="/a/" current="visa"-->
+
+<main>
+  <section class="phero">
+    <div class="phero__bg"><img src="/assets/img/visa-desk.jpg" alt="Passport and documents on an oak desk"></div>
+    <div class="phero__in wrap">
+      <div class="crumbs" data-reveal><a href="/a/">Home</a><span>/</span><span>Visa Services</span></div>
+      <h1 class="display" data-split>Visas, <em>without</em> the worry.</h1>
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-top:28px">
+        <p data-reveal style="color:var(--on-dark-2);max-width:48ch">Expert assistance for tourist, business and group visas to every major destination. We prepare, review and file, then keep you posted until the decision lands.</p>
+        <a class="btn btn--brass" href="#enquire" data-reveal data-magnetic>Free visa consultation {ARR}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow" data-reveal>Destinations</span><h2 data-split>Where would you <em>like to go?</em></h2></div><p class="muted" data-reveal style="max-width:34ch">We process visas for 50+ countries. These are the ones our travellers ask for most.</p></div>
+      <div class="vgrid" data-stagger>
+        <a class="vcard" href="#enquire"><div class="top"><span class="tag">Tourist &middot; Business</span><span class="arr">{ARR}</span></div><div><h3>United States</h3><p class="small">Guidance for every visa type, interview preparation included.</p></div></a>
+        <a class="vcard" href="#enquire"><div class="top"><span class="tag">Visitor &middot; Business</span><span class="arr">{ARR}</span></div><div><h3>United Kingdom</h3><p class="small">From London to the Scottish Highlands, made seamless.</p></div></a>
+        <a class="vcard" href="#enquire"><div class="top"><span class="tag">29 countries</span><span class="arr">{ARR}</span></div><div><h3>Schengen</h3><p class="small">One visa from Paris to Prague.</p></div></a>
+        <a class="vcard" href="#enquire"><div class="top"><span class="tag">Tourist &middot; Business</span><span class="arr">{ARR}</span></div><div><h3>Japan</h3><p class="small">For tourists and business travellers alike.</p></div></a>
+        <a class="vcard" href="#enquire"><div class="top"><span class="tag">Visitor &middot; Business</span><span class="arr">{ARR}</span></div><div><h3>Australia</h3><p class="small">From tourist visas to business permits.</p></div></a>
+        <a class="vcard" href="#enquire"><div class="top"><span class="tag">Visitor &middot; Business</span><span class="arr">{ARR}</span></div><div><h3>Canada</h3><p class="small">Guided every step of the way.</p></div></a>
+        <a class="vcard" href="#enquire"><div class="top"><span class="tag">e-Visa</span><span class="arr">{ARR}</span></div><div><h3>Singapore</h3><p class="small">Fast e-visa processing for business or leisure.</p></div></a>
+        <a class="vcard" href="#enquire"><div class="top"><span class="tag">Tourist &middot; Business</span><span class="arr">{ARR}</span></div><div><h3>China</h3><p class="small">History, culture and modern marvels.</p></div></a>
+        <a class="vcard" href="#enquire"><div class="top"><span class="tag">Visitor</span><span class="arr">{ARR}</span></div><div><h3>New Zealand</h3><p class="small">Landscapes, culture and adventure.</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-forest">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow" data-reveal>Our visa process</span><h2 data-split>Simple, <em>tracked,</em> on time.</h2></div><p data-reveal style="color:var(--on-dark-2);max-width:34ch">Average processing time: 5 to 30 days depending on destination.</p></div>
+      <div class="steps" data-stagger>
+        <div class="step"><span class="num">01</span><h4>Consultation</h4><p>We understand your travel needs and requirements.</p></div>
+        <div class="step"><span class="num">02</span><h4>Documentation</h4><p>Professional help preparing and reviewing your documents.</p></div>
+        <div class="step"><span class="num">03</span><h4>Application</h4><p>Expert submission with tracking throughout.</p></div>
+        <div class="step"><span class="num">04</span><h4>Decision</h4><p>Your visa decision, and next steps if anything is needed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid-2">
+      <div><span class="eyebrow" data-reveal>Questions</span><h2 style="margin-top:18px" data-split>Good to <em>know.</em></h2></div>
+      <div class="acc" data-reveal>
+        <details open><summary>How quickly can you process visa applications?<i></i></summary><p class="acc__a">Most applications take 5 to 15 business days, depending on the destination country and the embassy&rsquo;s workload.</p></details>
+        <details><summary>Can you guarantee my visa?<i></i></summary><p class="acc__a">No one can. The decision rests with the embassy or consulate, but a complete, well-prepared file gives you the best possible chance.</p></details>
+        <details><summary>Do you handle group and business visas?<i></i></summary><p class="acc__a">Yes. We regularly manage visas for conference delegations, incentive groups and corporate travellers.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-sand"><!--ENQUIRE title="Start your <em>visa application.</em>" service="Visa Assistance"--></div>
+  <div class="wrap" style="padding-bottom:48px"><p class="note">Hodophile Travels is a private travel consultancy and is not affiliated with any embassy, consulate or government authority. We provide visa assistance services and charge a professional service fee.</p></div>
+</main>
+
+<!--FOOTER home="/a/"-->
+<!--RIBBON cur=""-->
+<!--SCRIPTS-->
+</body>
+</html>

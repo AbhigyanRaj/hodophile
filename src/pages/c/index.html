@@ -1,0 +1,178 @@
+<!--HEAD title="hodophile · Where is your team going next?" desc="Search business travel, MICE, journeys and visas with Hodophile Travels."-->
+<body>
+<style>
+  /* direction C: discover · lagoon palette */
+  :root { --brass: #0F9D9A; --brass-2: #5FD4CF; --forest: #0B2E33; --forest-2: #082226; --forest-3: #164249; --ivory-2: #F1F7F7; }
+  .btn--brass:hover { color: var(--ink); }
+  .band { background: var(--forest) !important; }
+  .chero { padding: 128px 0 0; text-align: center; }
+  .chero h1 { font-size: clamp(2.8rem, 6.4vw, 6.4rem); font-weight: 300; line-height: .98; letter-spacing: -.03em; max-width: 14ch; margin: 0 auto; }
+  .chero h1 em { color: var(--brass); }
+  .tabs { display: inline-flex; gap: 4px; margin: 40px auto 18px; padding: 4px; border-radius: var(--r-pill); background: var(--ivory-2); }
+  .tabs .chip { border: 0; padding: 10px 20px; font-weight: 500; }
+  .tabs .chip.is-on { background: var(--ink); color: #fff; }
+  .csearch { margin: 0 auto; max-width: 980px; text-align: left; border: 1px solid var(--line); box-shadow: 0 6px 24px -8px rgba(17,19,21,.16); background: #fff; }
+  .cimg { margin-top: clamp(40px, 5vw, 64px); border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 21 / 9; position: relative; }
+  .cimg img { width: 100%; height: 120%; object-fit: cover; }
+  .cimg .pin { position: absolute; display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--ink); padding: 8px 14px 8px 8px; border-radius: var(--r-pill); font-size: .85rem; font-weight: 500; box-shadow: var(--shadow-soft); }
+  .cimg .pin i { width: 26px; height: 26px; border-radius: 50%; background: var(--brass); display: grid; place-items: center; color: #fff; font-style: normal; font-size: .75rem; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 20px; }
+  .card.is-hide { display: none; }
+  .svc { position: relative; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 3 / 4; color: #fff; display: flex; align-items: flex-end; }
+  .svc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .svc::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 40%, rgba(12,14,16,.72)); }
+  .svc:hover img { transform: scale(1.06); }
+  .svc__b { position: relative; z-index: 2; padding: 24px; width: 100%; }
+  .svc__b h3 { font-size: 2rem; }
+  .svc__b p { color: rgba(255,255,255,.8); font-size: .92rem; margin-top: 6px; }
+  .svc__b .go { position: absolute; right: 20px; bottom: 24px; width: 42px; height: 42px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; transform: scale(.8); opacity: 0; transition: all .5s var(--ease-out); }
+  .svc:hover .go { transform: none; opacity: 1; }
+  .visas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .visa { border: 1px solid var(--line); border-radius: var(--r-md); padding: 20px; background: #fff; transition: all .4s var(--ease-out); display: grid; gap: 4px; }
+  .visa:hover { border-color: var(--ink); transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+  .visa b { font-weight: 600; }
+  .visa span { font-size: .85rem; color: var(--ink-3); }
+  .visa--more { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .visa--more span { color: rgba(255,255,255,.7); }
+  .vcard2 { position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-md); overflow: hidden; color: #fff; display: block; background: var(--forest); }
+  .vcard2 img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .vcard2::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(8,20,22,.7)); }
+  .vcard2:hover img { transform: scale(1.07); }
+  .vtag { position: absolute; z-index: 2; top: 12px; left: 12px; background: rgba(255,255,255,.94); color: var(--ink); font-size: .72rem; font-weight: 600; padding: 5px 10px; border-radius: var(--r-pill); }
+  .vb { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px; display: flex; justify-content: space-between; align-items: end; gap: 8px; }
+  .vb b { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; line-height: 1; }
+  .vgo { width: 34px; height: 34px; border-radius: 50%; background: var(--brass); display: grid; place-items: center; flex: none; transform: translateX(-6px); opacity: 0; transition: all .5s var(--ease-out); }
+  .vcard2:hover .vgo { transform: none; opacity: 1; }
+  .vmore { background: var(--forest); display: flex; padding: 20px; }
+  .vmore::after { display: none; } .vmore .vb { width: 100%; height: 100%; flex-direction: column; align-items: start; justify-content: space-between; }
+  .vmore p { color: rgba(255,255,255,.72); font-size: .9rem; margin-top: 8px; } .vmore .vgo { opacity: 1; transform: none; }
+  .band { border-radius: var(--r-lg); background: var(--ink); color: #fff; padding: clamp(40px, 6vw, 80px); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .band .stats { border-color: rgba(255,255,255,.16); }
+  .band .stat b { color: #fff; } .band .stat span { color: rgba(255,255,255,.65); } .band .stat + .stat { border-color: rgba(255,255,255,.16); }
+  .band .stats { grid-template-columns: 1fr 1fr; } .band .stat:nth-child(3) { border-left: 0; padding-left: 0; } .band .stat { padding-bottom: 24px; }
+  @media (max-width: 1100px) { .grid4 { grid-template-columns: repeat(2, 1fr); } .visas { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) { .cimg { aspect-ratio: 4/3; } .band { grid-template-columns: 1fr; } .visas { grid-template-columns: 1fr 1fr; } .tabs { overflow-x: auto; max-width: 100%; } }
+  @media (max-width: 480px) { .grid4 { grid-template-columns: 1fr; } }
+</style>
+<!--NAV home="/c/" light="1"-->
+
+<main>
+  <section class="chero">
+    <div class="wrap">
+      <span class="eyebrow eyebrow--plain" data-reveal>Hodophile Travels &middot; New Delhi</span>
+      <h1 style="margin-top:20px" data-split>Where is your team <em>going next?</em></h1>
+      <div class="chips tabs" data-single data-reveal>
+        <button class="chip is-on" data-value="MICE &amp; Events">MICE &amp; Events</button>
+        <button class="chip" data-value="Business Travel">Business travel</button>
+        <button class="chip" data-value="Group Tour">Journeys</button>
+        <button class="chip" data-value="Visa Assistance">Visas</button>
+      </div>
+      <form class="ebar csearch" data-ebar data-reveal>
+        <div class="ebar__f"><label for="c-svc">Service</label><select id="c-svc"><option>MICE &amp; Events</option><option>Business Travel</option><option>Group Tour</option><option>Visa Assistance</option></select></div>
+        <div class="ebar__f"><label for="c-dest">Where</label><input id="c-dest" placeholder="Search destinations"></div>
+        <div class="ebar__f"><label for="c-when">When</label><input id="c-when" placeholder="Add dates" onfocus="this.type='month'" onblur="if(!this.value)this.type='text'"></div>
+        <div class="ebar__f"><label for="c-size">Who</label><select id="c-size"><option>Just me</option><option>2 to 10</option><option selected>10 to 50</option><option>50 to 200</option><option>200+</option></select></div>
+        <button class="ebar__go ebar__go--wide" style="background:var(--brass)">{SEARCH} Search</button>
+      </form>
+      <div class="cimg" data-reveal-img>
+        <img src="/assets/img/hero-maldives.jpg" alt="Overwater villas in the Maldives" data-parallax="12">
+        <span class="pin" style="left:8%;top:14%"><i>01</i>Incentive retreat &middot; Maldives</span>
+        <span class="pin" style="right:8%;bottom:14%"><i>02</i>120 guests &middot; 5 nights</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEYS grid with filters -->
+  <section class="section" id="journeys">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow" data-reveal>Journeys</span><h2 data-split>Trips teams <em>love.</em></h2></div>
+        <div class="chips filters" data-single id="filters" data-reveal>
+          <button class="chip is-on" data-value="all">All</button><button class="chip" data-value="asia">East Asia</button><button class="chip" data-value="sea">Southeast Asia</button><button class="chip" data-value="islands">Islands</button><button class="chip" data-value="himalaya">Himalaya</button>
+        </div>
+      </div>
+      <div class="grid4" id="jgrid" data-stagger>
+        <a class="card" data-cat="asia" href="/tours/japan/"><div class="card__media"><img src="/assets/img/dest-japan.jpg" alt="Kyoto in cherry blossom" loading="lazy"><span class="card__tag">Guest favourite</span><span class="card__fav">{HEART}</span></div><div class="card__body"><div class="card__row"><span class="card__title">Japan Cherry Blossom</span><span class="card__more">8 days</span></div><span class="card__meta">Tokyo &middot; Kyoto &middot; Osaka</span></div></a>
+        <a class="card" data-cat="sea" href="#enquire"><div class="card__media"><img src="/assets/img/dest-bali.jpg" alt="Ubud rice terraces" loading="lazy"><span class="card__fav">{HEART}</span></div><div class="card__body"><div class="card__row"><span class="card__title">Bali Culture &amp; Nature</span></div><span class="card__meta">Ubud &middot; Seminyak &middot; Nusa Penida</span></div></a>
+        <a class="card" data-cat="islands" href="#enquire"><div class="card__media"><img src="/assets/img/dest-maldives.jpg" alt="Maldives villa" loading="lazy"><span class="card__tag">Incentive pick</span><span class="card__fav">{HEART}</span></div><div class="card__body"><div class="card__row"><span class="card__title">Maldives Overwater</span></div><span class="card__meta">Mal&eacute; &middot; Private islands</span></div></a>
+        <a class="card" data-cat="sea" href="#enquire"><div class="card__media"><img src="/assets/img/dest-singapore.jpg" alt="Singapore skyline" loading="lazy"><span class="card__fav">{HEART}</span></div><div class="card__body"><div class="card__row"><span class="card__title">Singapore City Break</span></div><span class="card__meta">Marina Bay &middot; Sentosa</span></div></a>
+        <a class="card" data-cat="islands" href="#enquire"><div class="card__media"><img src="/assets/img/dest-srilanka.jpg" alt="Ella, Sri Lanka" loading="lazy"><span class="card__fav">{HEART}</span></div><div class="card__body"><div class="card__row"><span class="card__title">Sri Lanka</span></div><span class="card__meta">Colombo &middot; Kandy &middot; Ella &middot; Galle</span></div></a>
+        <a class="card" data-cat="himalaya" href="#enquire"><div class="card__media"><img src="/assets/img/tours-bhutan.jpg" alt="Bhutan" loading="lazy"><span class="card__fav">{HEART}</span></div><div class="card__body"><div class="card__row"><span class="card__title">Bhutan</span></div><span class="card__meta">Thimphu &middot; Paro &middot; Punakha</span></div></a>
+        <a class="card" data-cat="sea" href="#enquire"><div class="card__media"><img src="/assets/img/dest-vietnam.jpg" alt="Ha Long Bay" loading="lazy"><span class="card__fav">{HEART}</span></div><div class="card__body"><div class="card__row"><span class="card__title">Vietnam Heritage</span></div><span class="card__meta">Hanoi &middot; Ha Long Bay &middot; HCMC</span></div></a>
+        <a class="card" data-cat="himalaya" href="#enquire"><div class="card__media"><img src="/assets/img/dest-nepal.jpg" alt="Everest trail" loading="lazy"><span class="card__tag">Adventure</span><span class="card__fav">{HEART}</span></div><div class="card__body"><div class="card__row"><span class="card__title">Everest Base Camp</span></div><span class="card__meta">Kathmandu &middot; Lukla &middot; EBC</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES image tiles -->
+  <section class="section" id="services" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow" data-reveal>Services</span><h2 data-split>Everything travel, <em>one desk.</em></h2></div></div>
+      <div class="grid4" data-stagger>
+        <a class="svc" href="/mice/"><img src="/assets/img/mice-gala.jpg" alt="" loading="lazy"><div class="svc__b"><h3>MICE &amp; Events</h3><p>Conferences, incentives, galas</p><span class="go">{ARR}</span></div></a>
+        <a class="svc" href="#enquire"><img src="/assets/img/corporate-lounge.jpg" alt="" loading="lazy"><div class="svc__b"><h3>Business Travel</h3><p>Flights, hotels, transfers, 24/7</p><span class="go">{ARR}</span></div></a>
+        <a class="svc" href="/visa/"><img src="/assets/img/visa-desk.jpg" alt="" loading="lazy"><div class="svc__b"><h3>Visa Services</h3><p>Tourist, business and group visas</p><span class="go">{ARR}</span></div></a>
+        <a class="svc" href="/tours/japan/"><img src="/assets/img/mice-team.jpg" alt="" loading="lazy"><div class="svc__b"><h3>Group Tours</h3><p>Offsites and team journeys</p><span class="go">{ARR}</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISAS -->
+  <section class="section bg-sand">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow" data-reveal>Visas</span><h2 data-split>Popular visas, <em>sorted.</em></h2></div><a class="link" href="/visa/" data-reveal>How it works {ARR}</a></div>
+      <div class="visas" data-stagger>
+        <a class="vcard2" href="/visa/"><img src="/assets/img/visa-usa.jpg" alt="United States" loading="lazy"><span class="vtag">Tourist &middot; Business</span><div class="vb"><b>United States</b><span class="vgo">{ARR}</span></div></a>
+        <a class="vcard2" href="/visa/"><img src="/assets/img/visa-uk.jpg" alt="United Kingdom" loading="lazy"><span class="vtag">Visitor &middot; Business</span><div class="vb"><b>United Kingdom</b><span class="vgo">{ARR}</span></div></a>
+        <a class="vcard2" href="/visa/"><img src="/assets/img/dest-schengen.jpg" alt="Schengen" loading="lazy"><span class="vtag">29 countries, one visa</span><div class="vb"><b>Schengen</b><span class="vgo">{ARR}</span></div></a>
+        <a class="vcard2" href="/visa/"><img src="/assets/img/dest-japan.jpg" alt="Japan" loading="lazy"><span class="vtag">Tourist &middot; Business</span><div class="vb"><b>Japan</b><span class="vgo">{ARR}</span></div></a>
+        <a class="vcard2" href="/visa/"><img src="/assets/img/visa-australia.jpg" alt="Australia" loading="lazy"><span class="vtag">Visitor &middot; Business</span><div class="vb"><b>Australia</b><span class="vgo">{ARR}</span></div></a>
+        <a class="vcard2" href="/visa/"><img src="/assets/img/visa-canada.jpg" alt="Canada" loading="lazy"><span class="vtag">Visitor &middot; Business</span><div class="vb"><b>Canada</b><span class="vgo">{ARR}</span></div></a>
+        <a class="vcard2" href="/visa/"><img src="/assets/img/dest-singapore.jpg" alt="Singapore" loading="lazy"><span class="vtag">Fast e-Visa</span><div class="vb"><b>Singapore</b><span class="vgo">{ARR}</span></div></a>
+        <a class="vcard2" href="/visa/"><img src="/assets/img/visa-china.jpg" alt="China" loading="lazy"><span class="vtag">Tourist &middot; Business</span><div class="vb"><b>China</b><span class="vgo">{ARR}</span></div></a>
+        <a class="vcard2" href="/visa/"><img src="/assets/img/visa-nz.jpg" alt="New Zealand" loading="lazy"><span class="vtag">Visitor</span><div class="vb"><b>New Zealand</b><span class="vgo">{ARR}</span></div></a>
+        <a class="vcard2 vmore" href="/visa/"><div class="vb" style="position:static"><div><b style="font-size:2.4rem">50+</b><p>more countries.<br>Ask our visa desk.</p></div><span class="vgo">{ARR}</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS band -->
+  <section class="section">
+    <div class="wrap">
+      <div class="band" data-reveal>
+        <div><span class="eyebrow" style="color:var(--brass-2)">Why Hodophile</span><h2 style="margin-top:18px;color:#fff">Boutique care, <em style="color:var(--brass-2)">corporate scale.</em></h2><p style="color:rgba(255,255,255,.7);margin-top:20px;max-width:40ch">Born from three friends and a shared love of travel, now trusted by companies across India for every kind of trip.</p></div>
+        <div class="stats">
+          <div class="stat"><b data-count="5000" data-suffix="+">5,000+</b><span>Travellers served</span></div>
+          <div class="stat"><b data-count="30" data-suffix="+">30+</b><span>Corporate clients</span></div>
+          <div class="stat"><b data-count="150" data-suffix="+">150+</b><span>Destinations</span></div>
+          <div class="stat"><b>24/7</b><span>Support</span></div>
+        </div>
+      </div>
+      <div class="trust" style="margin-top:64px;border-top:0" data-stagger>
+        <span class="trust__label">Accredited and trusted</span>
+        <span class="trust__logo">IATA</span><span class="trust__logo">TAAI</span><span class="trust__logo">ADTOI</span><span class="trust__logo">IATO</span><span class="trust__logo">IATTE</span>
+      </div>
+    </div>
+  </section>
+
+  <!--ENQUIRE-->
+</main>
+
+<!--FOOTER home="/c/"-->
+<!--RIBBON cur="C"-->
+<!--SCRIPTS-->
+<script>
+  // tabs set the service; filters show/hide journeys
+  const svc = document.getElementById('c-svc');
+  document.querySelector('.tabs').addEventListener('pick', e => { svc.value = e.detail; });
+  document.getElementById('filters').addEventListener('pick', e => {
+    document.querySelectorAll('#jgrid .card').forEach(c => {
+      const show = e.detail === 'all' || c.dataset.cat === e.detail;
+      c.classList.toggle('is-hide', !show);
+      if (show && window.gsap) gsap.fromTo(c, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .6, ease: 'expo.out' });
+    });
+  });
+</script>
+</body>
+</html>
